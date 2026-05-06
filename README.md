@@ -44,7 +44,7 @@ Open `index.html` in a browser, or publish the site using GitHub Pages.
 
 ## GitHub Repository
 
-https://github.com/yarowa22/MY_Actual_Partfolio_page_in_progress
+https://github.com/yarowa22/InProgress
 
 ## What I Learned
 

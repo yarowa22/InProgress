@@ -6,7 +6,6 @@ The purpose of this website is to document my programming and AI projects in a c
 
 ## 2. Target Audience
 
-- Teacher / assessor
 - Classmates
 - Potential employers
 - Other students interested in programming projects
@@ -41,10 +40,10 @@ The website includes:
 
 ### Colours
 
-- Primary: `#22304a` (dark navy) — used for header and footer
-- Accent: `#2f80ed` (bright blue) — used for buttons and links
-- Background: `#f5f7fb` (light grey-blue) — used for page body
-- Surface: `#ffffff` (white) — used for cards and tables
+- Primary: `#27385b` (dark navy blue) — used for header, footer, and contact section
+- secondary: gradient `linear-gradient(90deg, #DCF180, #F0CD97, #35518A)` — used for hero background
+- Accent: gradient `linear-gradient(0deg, #0061FF, #60EFFF)` — used for links, buttons, and highlights
+- Background: `#f8f9fa` (light gray) — used for page body
 
 ### Typography
 
