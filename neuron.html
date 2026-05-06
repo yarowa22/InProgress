@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Documentation for the Neuron activation project">
+    <meta name="description" content="Full documentation for the Neuron activation project">
     <title>Neuron Project</title>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,53 +26,72 @@
     <main class="container">
         <article class="page-content">
             <h1>Neuron Project</h1>
-            <p>This project introduces the core idea of an artificial neuron. It takes an input, multiplies it by a weight, adds a bias, and then applies an activation function called ReLU.</p>
+            <p>This project models a single artificial neuron in Python. It takes an input, multiplies it by a weight, adds a bias, and applies a ReLU activation function. This is the most basic building block of any neural network.</p>
 
             <section>
                 <h2>Purpose</h2>
-                <p>The purpose of this project was to understand the most basic building block of a neural network. Before building larger models, it is important to understand how a single neuron transforms an input value into an output value.</p>
+                <p>The goal was to understand how a single neuron transforms an input value into an output value before building larger, more complex models.</p>
             </section>
 
             <section>
                 <h2>Key Concepts</h2>
                 <ul>
-                    <li><strong>Weighted sum:</strong> combines input and weight with a bias term</li>
+                    <li><strong>Weighted sum:</strong> <code>(input × weight) + bias</code></li>
                     <li><strong>Bias:</strong> shifts the output value up or down</li>
-                    <li><strong>ReLU:</strong> returns the value if it is positive, otherwise returns 0</li>
+                    <li><strong>ReLU:</strong> returns the value if positive, otherwise returns 0</li>
                 </ul>
-                <p>In mathematical form, the neuron works like this:</p>
-                <p><code>output = ReLU((input × weight) + bias)</code></p>
             </section>
 
             <section>
-                <h2>Code Example</h2>
+                <h2>Full Source Code</h2>
+
+                <h3>ReLU Activation Function</h3>
                 <pre><code>def ReLU(x):
     if x > 0:
         return x
     else:
-        return 0
+        if x <= 0:
+            return 0</code></pre>
 
-def neuron_function_sum(input, weight, bias):
+                <h3>Weighted Sum Function</h3>
+                <pre><code>def neuron_function_sum(input, weight, bias):
+    bias = random.randint(0, 1)  # random bias value (0 or 1)
     weighted_sum = (input * weight) + bias
-    return weighted_sum
+    return weighted_sum</code></pre>
 
-def activated_neuron_function(input, weight, bias):
+                <h3>Activated Neuron Function</h3>
+                <pre><code>def activated_neuron_function(input, weight, bias):
     summ = neuron_function_sum(input, weight, bias)
     final = ReLU(summ)
     return final</code></pre>
+
+                <h3>Test Runner</h3>
+                <pre><code>test_case = [
+    (2, -4, 1),
+    (5, 3, 0),
+    (6, 2, 1),
+]
+
+print("Input Weight Bias Final")
+for item in test_case:
+    input  = item[0]
+    weight = item[1]
+    bias   = item[2]
+    final  = activated_neuron_function(input, weight, bias)
+    print(f"{input:5} {weight:4} {bias:3} {final:9.3f}")</code></pre>
             </section>
 
             <section>
-                <h2>Testing</h2>
+                <h2>Test Results</h2>
                 <table>
-                    <caption>Example neuron test cases</caption>
+                    <caption>Neuron test cases — expected vs actual output</caption>
                     <thead>
                         <tr>
                             <th>Input</th>
                             <th>Weight</th>
                             <th>Bias</th>
                             <th>Weighted Sum</th>
-                            <th>Activated Output</th>
+                            <th>ReLU Output</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -99,13 +118,12 @@ def activated_neuron_function(input, weight, bias):
                         </tr>
                     </tbody>
                 </table>
-                <p>When the weighted sum is negative, ReLU returns 0. When it is positive, ReLU passes the value through unchanged.</p>
+                <p>When the weighted sum is negative, ReLU returns 0. When positive, it passes the value through unchanged.</p>
             </section>
 
             <section>
                 <h2>Reflection</h2>
-                <p>This was a useful starting project because it made the logic of neural networks easier to understand. I learned that even a simple neuron depends on several small steps working correctly together.</p>
-                <p>One limitation in the original script was that the bias value was overwritten randomly inside the weighted-sum function. If I improved the code further, I would remove that and use the passed bias value directly so that testing becomes more consistent and reliable.</p>
+                <p>This project made the logic of neural networks easier to understand. Even a simple neuron depends on several small steps working correctly together. One known limitation is that the bias is overwritten with a random value (0 or 1) inside the function, which makes testing inconsistent. A future improvement would be to use the passed bias value directly.</p>
             </section>
         </article>
     </main>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Documentation for the Language Detector project">
+    <meta name="description" content="Full documentation for the Language Detector project">
     <title>Language Detector</title>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,32 +26,124 @@
     <main class="container">
         <article class="page-content">
             <h1>Language Detector</h1>
-            <p>This project predicts the language of a text by comparing word-length patterns. The reference texts used were Dewey for English, Montessori for Italian, and Freire for Portuguese.</p>
+            <p>This project predicts the language of a text by comparing word-length patterns. Reference texts used were Dewey (English), Montessori (Italian), and Freire (Portuguese). Two methods were implemented: a basic statistics method and an advanced Mean Squared Error (MSE) method.</p>
 
             <section>
-                <h2>Purpose</h2>
-                <p>The aim of the project was to explore whether simple statistics can be used to identify language. Instead of using a full dictionary or machine learning library, the program compares the lengths of words found in different texts.</p>
-            </section>
-
-            <section>
-                <h2>How the Project Works</h2>
+                <h2>How It Works</h2>
                 <ol>
-                    <li>Extract word lengths from a text using <code>get_word_lengths()</code></li>
-                    <li>Build a distribution of word lengths using <code>word_length_distribution()</code></li>
-                    <li>Convert counts to percentages using <code>percentage_distribution()</code></li>
-                    <li>Compare two texts using a basic statistical method or Mean Squared Error (MSE)</li>
-                    <li>Predict the language with the smallest distance → closest match</li>
+                    <li>Extract word lengths from a text → <code>get_word_lengths()</code></li>
+                    <li>Count how many words have each length → <code>word_length_distribution()</code></li>
+                    <li>Convert counts to percentages → <code>percentage_distribution()</code></li>
+                    <li>Compare two texts using statistics or MSE → <code>compare_statistics()</code> / <code>mean_squared_error()</code></li>
+                    <li>Predict the language with the smallest distance → <code>predict_language_advanced()</code></li>
                 </ol>
             </section>
 
             <section>
-                <h2>Code Example — MSE Distance</h2>
+                <h2>Full Source Code</h2>
+
+                <h3>Exercise 1 — Extract Word Lengths</h3>
+                <pre><code>def get_word_lengths(text) -> list:
+    """
+    Extract the length of each word in a text.
+    Returns: List of integers representing word lengths
+    """
+    length = []           # empty list
+    words = text.split()  # splitting text into words
+    for word in words:    # for loop for len
+        word_length = len(word)
+        length.append(word_length)  # fill the list
+    return length</code></pre>
+
+                <h3>Exercise 2 — Word Length Distribution</h3>
+                <pre><code>def word_length_distribution(text) -> list:
+    """
+    Count how many words have each length.
+    Returns: list where index represents word length
+    """
+    word_lengths = get_word_lengths(text)
+    counts = []
+    longest_word_length = max(word_lengths)
+
+    for word_length in range(longest_word_length):
+        counts_words = word_lengths.count(word_length)
+        counts.append(counts_words)
+
+    return counts</code></pre>
+
+                <h3>Exercise 3 — Plot Histogram</h3>
+                <pre><code>import matplotlib.pyplot as plt
+
+def plot_histogram(distribution, title):
+    """Create a bar chart of word length distribution."""
+    xpoints = list(range(len(distribution)))
+    ypoints = distribution
+    plt.bar(xpoints, ypoints)
+    plt.xlabel("length")
+    plt.ylabel("count")
+    plt.title(title)
+    plt.show()
+
+# Example usage:
+counts = word_length_distribution(dewey_text)
+plot_histogram(counts, "Dewey Word Counts")</code></pre>
+
+                <h3>Exercise 4 — Percentage Distribution</h3>
+                <pre><code>def percentage_distribution(text):
+    """
+    Calculate percentage of words at each length.
+    Returns: list where values are percentages (0-100)
+    """
+    counts = word_length_distribution(text)
+    total_words = sum(counts)
+
+    percentages = []
+    for count in counts:
+        percents = (count / total_words) * 100
+        percentages.append(percents)
+    return percentages</code></pre>
+
+                <h3>Exercise 5 — Basic Statistics Comparison</h3>
+                <pre><code>def mean_word_length(text):
+    length = get_word_lengths(text)
+    return sum(length) / len(length)
+
+def median_word_length(text):
+    length = sorted(get_word_lengths(text))
+    w = len(length)
+    if w % 2 == 1:          # odd number of words
+        return length[w // 2]
+    else:                   # even number of words
+        return (length[w // 2 - 1] + length[w // 2]) / 2
+
+def compare_statistics(text1, text2):
+    """
+    Calculate distance between two texts using mean and median.
+    Returns: Float (smaller = more similar)
+    """
+    mean1   = mean_word_length(text1)
+    mean2   = mean_word_length(text2)
+    median1 = median_word_length(text1)
+    median2 = median_word_length(text2)
+
+    difference_means  = abs(mean1 - mean2)
+    difference_median = abs(median1 - median2)
+
+    total_dist = difference_means + difference_median
+    return total_dist</code></pre>
+
+                <h3>Exercise 6 — Mean Squared Error Distance</h3>
                 <pre><code>def mean_squared_error(text1, text2):
+    """
+    Calculate MSE between percentage distributions of two texts.
+    Formula: MSE = (1/n) * sum((p_i - q_i)^2)
+    Returns: Float (smaller = more similar)
+    """
     p = percentage_distribution(text1)
     q = percentage_distribution(text2)
 
     max_len = max(len(p), len(q))
-    p = p + [0.0] * (max_len - len(p))
+    p = p + [0.0] * (max_len - len(p))  # pad shorter list with zeros
     q = q + [0.0] * (max_len - len(q))
 
     total_square_difference = 0.0
@@ -59,13 +151,51 @@
         difference = p[i] - q[i]
         total_square_difference += difference * difference
 
-    return total_square_difference / max_len</code></pre>
+    MSE = total_square_difference / max_len
+    return MSE</code></pre>
+
+                <h3>Exercise 7 — Language Predictor</h3>
+                <pre><code>def predict_language_advanced(sample_text, english_ref, italian_ref, portuguese_ref):
+    """
+    Predict the language of a sample text using MSE.
+    Returns: "English", "Italian", or "Portuguese"
+    """
+    english_distance    = mean_squared_error(sample_text, english_ref)
+    italian_distance    = mean_squared_error(sample_text, italian_ref)
+    portuguese_distance = mean_squared_error(sample_text, portuguese_ref)
+    advanced_distance   = min(english_distance, italian_distance, portuguese_distance)
+
+    if advanced_distance == english_distance:
+        return "English"
+    elif advanced_distance == italian_distance:
+        return "Italian"
+    elif advanced_distance == portuguese_distance:
+        return "Portuguese"
+    return "Something went wrong"
+
+def predict_language_basic(sample_text, english_ref, italian_ref, portuguese_ref):
+    """
+    Predict the language of a sample text using basic statistics.
+    Returns: "English", "Italian", or "Portuguese"
+    """
+    english_distance    = compare_statistics(sample_text, english_ref)
+    italian_distance    = compare_statistics(sample_text, italian_ref)
+    portuguese_distance = compare_statistics(sample_text, portuguese_ref)
+    basic_distance      = min(english_distance, italian_distance, portuguese_distance)
+
+    if basic_distance == english_distance:
+        return "English"
+    elif basic_distance == italian_distance:
+        return "Italian"
+    elif basic_distance == portuguese_distance:
+        return "Portuguese"
+    return "Something went wrong"</code></pre>
             </section>
 
             <section>
                 <h2>Testing Results</h2>
                 <table>
-                    <caption>Prediction results at different sample sizes</caption>
+                    <caption>Language prediction at different sample sizes</caption>
                     <thead>
                         <tr>
                             <th>Sample Size</th>
@@ -74,51 +204,27 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>100 characters</td>
-                            <td>English</td>
-                            <td>English</td>
-                        </tr>
-                        <tr>
-                            <td>500 characters</td>
-                            <td>Italian</td>
-                            <td>English</td>
-                        </tr>
-                        <tr>
-                            <td>1,000 characters</td>
-                            <td>Italian</td>
-                            <td>English</td>
-                        </tr>
-                        <tr>
-                            <td>5,000 characters</td>
-                            <td>Italian</td>
-                            <td>English</td>
-                        </tr>
-                        <tr>
-                            <td>100,000 characters</td>
-                            <td>Portuguese</td>
-                            <td>English</td>
-                        </tr>
+                        <tr><td>100 characters</td><td>English</td><td>English</td></tr>
+                        <tr><td>500 characters</td><td>Italian</td><td>English</td></tr>
+                        <tr><td>1,000 characters</td><td>Italian</td><td>English</td></tr>
+                        <tr><td>5,000 characters</td><td>Italian</td><td>English</td></tr>
+                        <tr><td>100,000 characters</td><td>Portuguese</td><td>English</td></tr>
                     </tbody>
                 </table>
-                <p>The results show that the <strong>advanced MSE method</strong> was more stable and reliable than the basic comparison method across all sample sizes.</p>
-            </section>
+                <p>The <strong>advanced MSE method</strong> was more stable and reliable across all sample sizes.</p>
 
-            <section>
-                <h2>Sanity Check</h2>
+                <h3>Sanity Check</h3>
                 <table>
                     <caption>MSE self-comparison test</caption>
                     <thead>
                         <tr>
                             <th>Test</th>
-                            <th>Input</th>
-                            <th>Expected Result</th>
-                            <th>Actual Result</th>
+                            <th>Expected</th>
+                            <th>Actual</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Same text compared to itself</td>
                             <td><code>mean_squared_error("this is an example text", "this is an example text")</code></td>
                             <td>0.0</td>
                             <td>0.0 ✓</td>
@@ -128,9 +234,16 @@
             </section>
 
             <section>
+                <h2>Evaluation</h2>
+                <p><strong>Hardest pair to distinguish:</strong> Italian and Portuguese — both Romance languages with similar word-length patterns.</p>
+                <p><strong>Easiest pair to distinguish:</strong> English and Italian — English uses many more short 2–3 letter words.</p>
+                <p><strong>Minimum sample size needed:</strong> At least 1,000–5,000 characters for a stable and reliable prediction.</p>
+            </section>
+
+            <section>
                 <h2>Reflection</h2>
-                <p>This project showed that languages can have different statistical patterns, even when we only measure word lengths. One interesting finding was that short samples can be misleading, while larger samples give better evidence. The MSE method was more reliable because it compares the full distribution instead of only a small number of summary values.</p>
-                <p>A limitation is that word length alone cannot capture all the features of a language. In future, I would improve the system by combining word lengths with letter frequencies or n-grams to make the predictor more accurate.</p>
+                <p>I was surprised to see how much languages differed just by word lengths. English used many more short words, while Italian and Portuguese had more long words. The MSE method was more reliable because it compares the full distribution instead of just a summary value.</p>
+                <p>A major limitation is that different topics change word lengths — a science book in English might have longer words and look like a different language. To improve the predictor, I would also look at common words like "the" or "and" instead of only counting letters.</p>
             </section>
         </article>
     </main>
