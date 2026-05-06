@@ -51,9 +51,3 @@ This document explains how the website was tested to make sure pages load correc
 ## Issues Found and Fixed
 
 | Issue | Fix Applied |
-|---|---|
-| Original stylesheet used a gradient as a text color value | Replaced with a plain hex colour for text and gradient only for backgrounds |
-| Original homepage had Lorem Ipsum placeholder text | Replaced with real project descriptions |
-| Original site had no project documentation pages | Added `neuron.html`, `language.html`, `digits.html`, `overview.html` |
-| `contact.html` footer was placed outside `<body>` | Fixed structure so footer is inside `<body>` |
-| Navigation did not highlight the active page | Added `class="active"` to the correct link on each page |
