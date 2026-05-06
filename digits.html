@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentation for the Digit Analyzer neural network project">
+    <title>Digit Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Project Portfolio</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="overview.html">Overview</a></li>
+                    <li><a href="neuron.html">Neuron</a></li>
+                    <li><a href="language.html">Language</a></li>
+                    <li><a href="digits.html" class="active">Digits</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="page-content">
+            <h1>Digit Analyzer</h1>
+            <p>This project uses a neural network built from scratch in Python to classify handwritten digits from the MNIST dataset. The input is a 28 × 28 pixel image, giving 784 input values.</p>
+
+            <section>
+                <h2>Purpose</h2>
+                <p>The goal of the project was to understand how a neural network works internally by building one manually instead of depending on a high-level machine learning library. This meant implementing forward propagation, loss calculation, and backpropagation by hand.</p>
+            </section>
+
+            <section>
+                <h2>Network Architecture</h2>
+                <p>The network structure used was <code>784 → 128 → 64 → 10</code>, giving a total of <strong>109,386</strong> trainable parameters.</p>
+
+                <table>
+                    <caption>Neural network layer structure</caption>
+                    <thead>
+                        <tr>
+                            <th>Layer</th>
+                            <th>Size</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Input</td>
+                            <td>784</td>
+                            <td>Receives pixel values from the image</td>
+                        </tr>
+                        <tr>
+                            <td>Hidden Layer 1</td>
+                            <td>128</td>
+                            <td>Learns patterns from the image</td>
+                        </tr>
+                        <tr>
+                            <td>Hidden Layer 2</td>
+                            <td>64</td>
+                            <td>Refines the extracted features</td>
+                        </tr>
+                        <tr>
+                            <td>Output</td>
+                            <td>10</td>
+                            <td>Predicts digits 0 – 9</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Code Example — Predict Function</h2>
+                <pre><code>def predict(net: dict, inputs: list[float]):
+    layer_outputs = forward(net, inputs)
+    final_output = layer_outputs[-1][1]
+    predict_digit = final_output.index(max(final_output))
+    return predict_digit</code></pre>
+            </section>
+
+            <section>
+                <h2>Training Results</h2>
+                <table>
+                    <caption>Loss and accuracy during early training epochs</caption>
+                    <thead>
+                        <tr>
+                            <th>Epoch</th>
+                            <th>Loss</th>
+                            <th>Accuracy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2.2696</td>
+                            <td>14.00%</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2.0641</td>
+                            <td>39.00%</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>1.6238</td>
+                            <td>52.50%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Model Comparison</h2>
+                <table>
+                    <caption>Train and test accuracy across different model sizes</caption>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Train Accuracy</th>
+                            <th>Test Accuracy</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tiny</td>
+                            <td>91.75%</td>
+                            <td>81.50%</td>
+                            <td>Underfits slightly</td>
+                        </tr>
+                        <tr>
+                            <td>Medium</td>
+                            <td>93.12%</td>
+                            <td>86.50%</td>
+                            <td>Best balance overall</td>
+                        </tr>
+                        <tr>
+                            <td>Large</td>
+                            <td>98.62%</td>
+                            <td>88.50%</td>
+                            <td>Some overfitting</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>The medium model gave the best balance between strong performance and generalisation. The large model achieved the highest training accuracy, but the gap between training and test accuracy suggests overfitting.</p>
+            </section>
+
+            <section>
+                <h2>Reflection</h2>
+                <p>This project helped me understand how weighted sums, ReLU, softmax, loss, and backpropagation work together in a neural network. It also showed me that model size matters — a model that is too small may underfit, while a model that is too large may overfit.</p>
+                <p>If I improved the project further, I would train for more epochs, add more visualisations of correct and incorrect predictions, and experiment with different learning rates to see how they affect the loss curve.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Project Documentation Website</p>
+        </div>
+    </footer>
+</body>
+</html>

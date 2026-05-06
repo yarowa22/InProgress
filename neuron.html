@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentation for the Neuron activation project">
+    <title>Neuron Project</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Project Portfolio</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="overview.html">Overview</a></li>
+                    <li><a href="neuron.html" class="active">Neuron</a></li>
+                    <li><a href="language.html">Language</a></li>
+                    <li><a href="digits.html">Digits</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="page-content">
+            <h1>Neuron Project</h1>
+            <p>This project introduces the core idea of an artificial neuron. It takes an input, multiplies it by a weight, adds a bias, and then applies an activation function called ReLU.</p>
+
+            <section>
+                <h2>Purpose</h2>
+                <p>The purpose of this project was to understand the most basic building block of a neural network. Before building larger models, it is important to understand how a single neuron transforms an input value into an output value.</p>
+            </section>
+
+            <section>
+                <h2>Key Concepts</h2>
+                <ul>
+                    <li><strong>Weighted sum:</strong> combines input and weight with a bias term</li>
+                    <li><strong>Bias:</strong> shifts the output value up or down</li>
+                    <li><strong>ReLU:</strong> returns the value if it is positive, otherwise returns 0</li>
+                </ul>
+                <p>In mathematical form, the neuron works like this:</p>
+                <p><code>output = ReLU((input × weight) + bias)</code></p>
+            </section>
+
+            <section>
+                <h2>Code Example</h2>
+                <pre><code>def ReLU(x):
+    if x > 0:
+        return x
+    else:
+        return 0
+
+def neuron_function_sum(input, weight, bias):
+    weighted_sum = (input * weight) + bias
+    return weighted_sum
+
+def activated_neuron_function(input, weight, bias):
+    summ = neuron_function_sum(input, weight, bias)
+    final = ReLU(summ)
+    return final</code></pre>
+            </section>
+
+            <section>
+                <h2>Testing</h2>
+                <table>
+                    <caption>Example neuron test cases</caption>
+                    <thead>
+                        <tr>
+                            <th>Input</th>
+                            <th>Weight</th>
+                            <th>Bias</th>
+                            <th>Weighted Sum</th>
+                            <th>Activated Output</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2</td>
+                            <td>−4</td>
+                            <td>1</td>
+                            <td>−7</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>3</td>
+                            <td>0</td>
+                            <td>15</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>13</td>
+                            <td>13</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>When the weighted sum is negative, ReLU returns 0. When it is positive, ReLU passes the value through unchanged.</p>
+            </section>
+
+            <section>
+                <h2>Reflection</h2>
+                <p>This was a useful starting project because it made the logic of neural networks easier to understand. I learned that even a simple neuron depends on several small steps working correctly together.</p>
+                <p>One limitation in the original script was that the bias value was overwritten randomly inside the weighted-sum function. If I improved the code further, I would remove that and use the passed bias value directly so that testing becomes more consistent and reliable.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Project Documentation Website</p>
+        </div>
+    </footer>
+</body>
+</html>

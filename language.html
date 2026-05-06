@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentation for the Language Detector project">
+    <title>Language Detector</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Project Portfolio</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="overview.html">Overview</a></li>
+                    <li><a href="neuron.html">Neuron</a></li>
+                    <li><a href="language.html" class="active">Language</a></li>
+                    <li><a href="digits.html">Digits</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="page-content">
+            <h1>Language Detector</h1>
+            <p>This project predicts the language of a text by comparing word-length patterns. The reference texts used were Dewey for English, Montessori for Italian, and Freire for Portuguese.</p>
+
+            <section>
+                <h2>Purpose</h2>
+                <p>The aim of the project was to explore whether simple statistics can be used to identify language. Instead of using a full dictionary or machine learning library, the program compares the lengths of words found in different texts.</p>
+            </section>
+
+            <section>
+                <h2>How the Project Works</h2>
+                <ol>
+                    <li>Extract word lengths from a text using <code>get_word_lengths()</code></li>
+                    <li>Build a distribution of word lengths using <code>word_length_distribution()</code></li>
+                    <li>Convert counts to percentages using <code>percentage_distribution()</code></li>
+                    <li>Compare two texts using a basic statistical method or Mean Squared Error (MSE)</li>
+                    <li>Predict the language with the smallest distance → closest match</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Code Example — MSE Distance</h2>
+                <pre><code>def mean_squared_error(text1, text2):
+    p = percentage_distribution(text1)
+    q = percentage_distribution(text2)
+
+    max_len = max(len(p), len(q))
+    p = p + [0.0] * (max_len - len(p))
+    q = q + [0.0] * (max_len - len(q))
+
+    total_square_difference = 0.0
+    for i in range(max_len):
+        difference = p[i] - q[i]
+        total_square_difference += difference * difference
+
+    return total_square_difference / max_len</code></pre>
+            </section>
+
+            <section>
+                <h2>Testing Results</h2>
+                <table>
+                    <caption>Prediction results at different sample sizes</caption>
+                    <thead>
+                        <tr>
+                            <th>Sample Size</th>
+                            <th>Basic Method</th>
+                            <th>Advanced MSE Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>100 characters</td>
+                            <td>English</td>
+                            <td>English</td>
+                        </tr>
+                        <tr>
+                            <td>500 characters</td>
+                            <td>Italian</td>
+                            <td>English</td>
+                        </tr>
+                        <tr>
+                            <td>1,000 characters</td>
+                            <td>Italian</td>
+                            <td>English</td>
+                        </tr>
+                        <tr>
+                            <td>5,000 characters</td>
+                            <td>Italian</td>
+                            <td>English</td>
+                        </tr>
+                        <tr>
+                            <td>100,000 characters</td>
+                            <td>Portuguese</td>
+                            <td>English</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>The results show that the <strong>advanced MSE method</strong> was more stable and reliable than the basic comparison method across all sample sizes.</p>
+            </section>
+
+            <section>
+                <h2>Sanity Check</h2>
+                <table>
+                    <caption>MSE self-comparison test</caption>
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Input</th>
+                            <th>Expected Result</th>
+                            <th>Actual Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Same text compared to itself</td>
+                            <td><code>mean_squared_error("this is an example text", "this is an example text")</code></td>
+                            <td>0.0</td>
+                            <td>0.0 ✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Reflection</h2>
+                <p>This project showed that languages can have different statistical patterns, even when we only measure word lengths. One interesting finding was that short samples can be misleading, while larger samples give better evidence. The MSE method was more reliable because it compares the full distribution instead of only a small number of summary values.</p>
+                <p>A limitation is that word length alone cannot capture all the features of a language. In future, I would improve the system by combining word lengths with letter frequencies or n-grams to make the predictor more accurate.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Project Documentation Website</p>
+        </div>
+    </footer>
+</body>
+</html>
